@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมฝึกดูเวลา</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="main-menu" class="page">
+        <h1>เกมฝึกดูเวลา 🕰️</h1>
+        <div class="menu-buttons">
+            <button onclick="showPage('learn-page')">ฝึกการนับเวลา (คลิปเรียน)</button>
+            <button onclick="startPractice()">ฝึกทำโจทย์</button>
+            <button onclick="startCompetition()">การแข่งขัน</button>
+        </div>
+    </div>
+
+    <div id="learn-page" class="page hidden">
+        <h1>เรียนรู้การบอกเวลา</h1>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/gIM9p5vIwnI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <button class="back-btn" onclick="showPage('main-menu')">กลับหน้าหลัก</button>
+    </div>
+
+    <div id="practice-page" class="page hidden">
+        <h1>ฝึกทำโจทย์</h1>
+        <div class="problem-container">
+            <div id="practice-question" class="question"></div>
+            <div id="practice-answer" class="answer hidden"></div>
+        </div>
+        <div class="control-buttons">
+            <button onclick="showPracticeAnswer()">ดูเฉลย</button>
+            <button onclick="nextPracticeProblem()">ข้อถัดไป</button>
+        </div>
+        <button class="back-btn" onclick="showPage('main-menu')">กลับหน้าหลัก</button>
+    </div>
+
+    <div id="competition-page" class="page hidden">
+        <h1>การแข่งขัน</h1>
+        <div class="scoreboard">
+            <div id="team1-score">ทีม 1: 0</div>
+            <div id="team2-score">ทีม 2: 0</div>
+        </div>
+        <div class="problem-container">
+            <div id="comp-question" class="question"></div>
+            <div id="comp-answer" class="answer hidden"></div>
+        </div>
+        <div class="control-buttons">
+            <button onclick="showCompAnswer()">แสดงเฉลย</button>
+            <button onclick="newCompQuestion()">โจทย์ข้อใหม่</button>
+        </div>
+        <div class="team-buttons">
+            <p>ทีมไหนตอบถูก?</p>
+            <button class="team1-btn" onclick="addScore(1)">ทีม 1 ได้คะแนน</button>
+            <button class="team2-btn" onclick="addScore(2)">ทีม 2 ได้คะแนน</button>
+        </div>
+        <button class="back-btn" onclick="showPage('main-menu')">กลับหน้าหลัก</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
