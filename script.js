@@ -1,10 +1,10 @@
-// --- คลังโจทย์ใหม่ (เพิ่ม a_jp สำหรับภาษาญี่ปุ่น) ---
+// --- คลังโจทย์ใหม่ (ตามที่คุณระบุ) ---
 const allProblems = [
     { q: "🎮 ตอนบ่าย ต้นกล้าเริ่มเล่นเกมเวลา บ่ายสี่โมงสิบนาที เขาเล่นด่านแรกใช้เวลา 25 นาที และเล่นด่านที่สองต่ออีก 20 นาที เขาจะเล่นเกมจบในเวลาใด?", a: "บ่ายสี่โมงห้าสิบห้านาที", a_jp: "午後4時55分" },
     { q: "🎬 ตอนบ่าย ครอบครัวของใบบัวไปดูหนังรอบ บ่ายสองโมงครึ่ง ก่อนหนังฉายมีโฆษณา 15 นาที ถ้าตัวหนังยาว 1 ชั่วโมง 45 นาที หนังจะฉายจบในเวลาใด?", a: "สี่โมงครึ่งตอนเย็น", a_jp: "午後4時30分" },
     { q: "🎒 ตอนเช้า นิดาต้องใช้เวลาเตรียมตัว (แปรงฟัน แต่งตัว) 20 นาที และใช้เวลาเดินทางไปโรงเรียนอีก 25 นาที ถ้านิดาอยากไปถึงโรงเรียนตอน เจ็ดโมงสี่สิบนาที เธอต้องตื่นมาเริ่มเตรียมตัวอย่างช้าที่สุดเวลาใด?", a: "หกโมงห้าสิบห้านาทีตอนเช้า", a_jp: "午前6時55分" },
     { q: "🚌 ตอนเช้า รถทัวร์ออกจากสถานีตอน เก้าโมงตรง แวะพักทานข้าวกลางวัน 30 นาที และใช้เวลาเดินทางทั้งหมด (ไม่รวมเวลาพัก) 3 ชั่วโมง 15 นาที รถทัวร์จะถึงที่หมายในเวลาใด?", a: "สิบสองโมงสี่สิบห้านาที (เที่ยงวันสี่สิบห้านาที)", a_jp: "午後12時45分" },
-    { q: "🍳 ตอนเช้า ปิ่นอยากกินบะหมี่กับไข่ดาวให้เสร็จพร้อมกันตอน เจ็ดโมงสิบนาที ถ้าการต้มบะหมี่ใช้เวลา 3 นาที และการทอดไข่ดาวใช้เวลา 4 นาที ปิ่นต้องเริ่มทำแต่ละอย่างในเวลาใด?", a: "เริ่มต้มบะหมี่ตอนเจ็ดโมงเจ็ดนาที และ เริ่มทอดไข่ตอนเจ็ดโมงหกนาที", a_jp: "ラーメンは午前7時7分に、目玉焼きは午前7時6分に作り始めます" },
+    { q: "🍳 ตอนกลางวัน ปิ่นอยากทอดไข่ดาวให้เสร็จตอน เที่ยงสิบห้านาทีถ้าการทอดไข่ดาวใช้เวลา 10 นาที ปิ่นต้องเริ่มทอดไข่ดาวในเวลาใด?", a: "เที่ยงห้านาที", a_jp: "ラーメンは午前7時7分に、目玉焼きは午前7時6分に作り始めます" },
     { q: "📚 ตอนบ่าย แก้วเริ่มทำการบ้านตอน สี่โมงเย็น เธอใช้เวลาทำการบ้านคณิตศาสตร์ 40 นาที แล้วพักดูการ์ตูน 15 นาที ก่อนจะทำการบ้านภาษาไทยต่ออีก 30 นาที แก้วจะทำการบ้านเสร็จทั้งหมดในเวลาใด?", a: "ห้าโมงยี่สิบห้านาทีตอนเย็น", a_jp: "午後5時25分" },
     { q: "✈️ ตอนกลางวัน ตามตารางเครื่องบินต้องออกเดินทางตอน สิบเอ็ดโมงตรง แต่เครื่องบินออกช้าไป 25 นาที หากใช้เวลาบิน 1 ชั่วโมง 20 นาที ผู้โดยสารจะถึงที่หมายในเวลาใด?", a: "สิบสองโมงสี่สิบห้านาที (เที่ยงวันสี่สิบห้านาที)", a_jp: "午後12時45分" },
     { q: "🛍️ ตอนกลางวัน ห้างสรรพสินค้าเปิดทำการเวลา สิบโมงครึ่ง และปิด ตอนกลางคืน เวลา สามทุ่มตรง ในแต่ละวันห้างเปิดให้บริการนานกี่ชั่วโมง กี่นาที?", a: "10 ชั่วโมง 30 นาที", a_jp: "10時間30分" },
@@ -32,6 +32,20 @@ const allProblems = [
     { q: "🐶 ตอนเย็น พี่สาวทำกิจกรรมกับสุนัข 2 อย่างคือ พาไปเดินเล่น 25 นาที และอาบน้ำให้อีก 30 นาที ถ้าเธอทำทุกอย่างเสร็จตอน หกโมงเย็นพอดี เธอเริ่มกิจกรรมแรกในเวลาใด?", a: "ห้าโมงห้านาทีตอนเย็น", a_jp: "午後5時5分" }
 ];
 
+// --- ⭐️ (เพิ่ม) โค้ดสำหรับเพิ่มไฟล์เสียงลงใน allProblems ⭐️ ---
+// วนลูปโจทย์ทั้งหมด 30 ข้อ
+allProblems.forEach((problem, index) => {
+    // index จะเริ่มจาก 0-29. เราต้องการเลข 1-30
+    // (index + 1) จะได้ 1, 2, 3...
+    // .toString().padStart(2, '0') จะแปลงเป็น "01", "02", ..., "30"
+    const fileIndex = (index + 1).toString().padStart(2, '0');
+  
+    // เพิ่ม property ใหม่เข้าไปใน object ของโจทย์แต่ละข้อ
+    problem.soundFile = `sound/${fileIndex}.m4a`;
+});
+// --- (สิ้นสุดส่วนที่เพิ่ม) ---
+
+
 // --- กำหนดให้ทั้งสองโหมดใช้คลังโจทย์เดียวกัน ---
 const practiceProblems = allProblems;
 const competitionProblems = allProblems;
@@ -44,8 +58,12 @@ let scoreTeam1 = 0;
 let scoreTeam2 = 0;
 const WINNING_SCORE = 3; 
 
-// === ⭐️ นี่คือฟังก์ชันที่แก้ไข ⭐️ ===
-// Text-to-Speech function
+// === ⭐️ (เพิ่ม) ตัวแปรสำหรับเล่นไฟล์เสียง ⭐️ ===
+let currentAudioPlayer = new Audio();
+// === (สิ้นสุดส่วนที่เพิ่ม) ===
+
+
+// === ⭐️ นี่คือฟังก์ชันที่แก้ไข (ใช้ไฟล์เสียงแทน TTS) ⭐️ ===
 function speakAnswer(mode) {
     let problem;
     if (mode === 'practice') {
@@ -54,41 +72,38 @@ function speakAnswer(mode) {
         problem = competitionProblems[currentCompIndex];
     }
 
-    // 1. ดึงข้อความคำตอบที่ถูกต้อง
-    const thaiAnswerText = problem.a;
-    const japaneseAnswerText = problem.a_jp; // ดึงคำตอบภาษาญี่ปุ่น
-
-    // Check if answer is visible before speaking
-    const answerEl = mode === 'practice' ? practiceAnswerEl : compAnswerEl;
+    // 1. ตรวจสอบว่าเฉลยแสดงอยู่หรือยัง (โค้ดเดิม)
+    const answerEl = (mode === 'practice') ? practiceAnswerEl : compAnswerEl;
     if (answerEl.classList.contains('hidden')) {
-        return; // Don't speak if answer isn't visible
+        return; // ยังไม่แสดงเฉลย ก็ยังไม่พูด
     }
 
-    // Cancel any ongoing speech
+    // 2. ⭐️ (ใหม่) หยุดเสียงที่อาจจะเล่นค้างอยู่
+    try {
+        currentAudioPlayer.pause();
+        currentAudioPlayer.currentTime = 0;
+    } catch (e) { /* ไม่ต้องทำอะไรถ้ามี error */ }
+    
+    // 3. ⭐️ (ใหม่) หยุด TTS (ถ้ามีค้างในระบบ)
     window.speechSynthesis.cancel();
 
-    // 2. สร้างเสียงไทย (ใช้ข้อความไทย)
-    const thaiUtterance = new SpeechSynthesisUtterance(thaiAnswerText);
-    thaiUtterance.lang = 'th-TH';
-    thaiUtterance.rate = 0.9;
-    thaiUtterance.pitch = 1;
-
-    // 3. สร้างเสียงญี่ปุ่น (ใช้ข้อความญี่ปุ่น)
-    const japaneseUtterance = new SpeechSynthesisUtterance(japaneseAnswerText);
-    japaneseUtterance.lang = 'ja-JP';
-    japaneseUtterance.rate = 0.9;
-    japaneseUtterance.pitch = 1;
-
-    // 4. สั่งให้พูดญี่ปุ่น
-    //    หลังจากพูดไทยจบ
-    thaiUtterance.onend = () => {
-        setTimeout(() => {
-            window.speechSynthesis.speak(japaneseUtterance);
-        }, 500); // Add a small pause between languages
-    };
-
-    // Start with Thai speech
-    window.speechSynthesis.speak(thaiUtterance);
+    // 4. ⭐️ (ใหม่) ดึงชื่อไฟล์เสียงจาก object ของโจทย์
+    const soundToPlay = problem.soundFile;
+    
+    if (soundToPlay) {
+        // 5. ⭐️ (ใหม่) สั่งให้ตัวเล่นเสียง เล่นไฟล์ที่ถูกต้อง
+        currentAudioPlayer.src = soundToPlay;
+        const playPromise = currentAudioPlayer.play();
+    
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.error("ไม่สามารถเล่นเสียงได้:", error);
+                // (สำหรับมือถือ อาจต้องให้ผู้ใช้คลิกหน้าจอก่อน 1 ครั้ง)
+            });
+        }
+    } else {
+        console.error("ไม่พบ 'soundFile' ใน object ของโจทย์:", problem);
+    }
 }
 // === (สิ้นสุดส่วนที่แก้ไข) ===
 
@@ -105,6 +120,9 @@ const team2ScoreEl = document.getElementById('team2-score');
 const winnerOverlayEl = document.getElementById('winner-overlay');
 const winnerTextEl = winnerOverlayEl ? winnerOverlayEl.querySelector('.winner-text') : null;
 const tadaSoundEl = document.getElementById('tada-sound');
+
+// ⭐️ (เพิ่ม) DOM Element สำหรับหน้ากติกา
+const rulesOverlayEl = document.getElementById('rules-overlay');
 
 
 // --- ฟังก์ชันพื้นฐาน ---
@@ -124,6 +142,9 @@ function startPractice() {
 }
 
 function loadPracticeProblem() {
+    // ⭐️ (เพิ่ม) หยุดเสียงก่อนโหลดข้อใหม่
+    try { currentAudioPlayer.pause(); currentAudioPlayer.currentTime = 0; } catch(e){}
+
     const problem = practiceProblems[currentPracticeIndex];
     practiceQuestionEl.innerText = problem.q;
     practiceAnswerEl.innerText = "เฉลย: " + problem.a;
@@ -148,8 +169,24 @@ function nextPracticeProblem() {
     loadPracticeProblem();
 }
 
-// --- ส่วนของ "การแข่งขัน" ---
+// --- ส่วนของ "การแข่งขัน" (และกติกา) ---
+
+// ⭐️ (แก้ไข) ฟังก์ชันนี้จะถูกเรียกจากปุ่ม "การแข่งขัน"
+// ⭐️ หน้าที่ของมันคือ 'แสดงกติกา' ก่อน
 function startCompetition() {
+    showRulesPopup();
+    // (โค้ดเดิมที่ใช้เริ่มเกม ถูกย้ายไปที่ proceedToCompetition())
+}
+
+// ⭐️ (เพิ่ม) ฟังก์ชันนี้จะถูกเรียกจากปุ่ม "เริ่มเกม!" ในหน้ากติกา
+function proceedToCompetition() {
+    // ซ่อนหน้ากติกา
+    hideRulesPopup();
+
+    // ⭐️ (ย้ายมา) นี่คือโค้ดเดิมจาก startCompetition()
+    // ⭐️ (เพิ่ม) หยุดเสียงก่อนเริ่มแข่ง
+    try { currentAudioPlayer.pause(); currentAudioPlayer.currentTime = 0; } catch(e){}
+
     scoreTeam1 = 0;
     scoreTeam2 = 0;
     currentCompIndex = -1; // รีเซ็ตข้อที่เคยสุ่มไป
@@ -160,7 +197,27 @@ function startCompetition() {
     document.querySelector('#competition-page .speak-btn').classList.add('hidden');
 }
 
+// ⭐️ (เพิ่ม) ฟังก์ชันสำหรับแสดง/ซ่อนหน้ากติกา
+function showRulesPopup() {
+    if (rulesOverlayEl) {
+        rulesOverlayEl.classList.remove('hidden');
+        rulesOverlayEl.classList.add('visible');
+    }
+}
+
+function hideRulesPopup() {
+    if (rulesOverlayEl) {
+        rulesOverlayEl.classList.remove('visible');
+        rulesOverlayEl.classList.add('hidden');
+    }
+}
+// --- (สิ้นสุดส่วนที่เพิ่ม/แก้ไข) ---
+
+
 function newCompQuestion() {
+    // ⭐️ (เพิ่ม) หยุดเสียงก่อนโหลดข้อใหม่
+    try { currentAudioPlayer.pause(); currentAudioPlayer.currentTime = 0; } catch(e){}
+
     let newIndex;
     do {
         newIndex = Math.floor(Math.random() * competitionProblems.length);
@@ -207,13 +264,20 @@ function checkWinner() {
     }
 
     if (winner) {
+        // ⭐️ (เพิ่ม) หยุดเสียงพูดก่อนแสดงผู้ชนะ
+        try { currentAudioPlayer.pause(); currentAudioPlayer.currentTime = 0; } catch(e){}
         // show popup and play sound
         showWinnerPopup(winner);
     }
 }   
 
 function showWinnerPopup(winner) {
-    if (!winnerOverlayEl) return startCompetition();
+    if (!winnerOverlayEl) {
+        // ถ้าไม่มี popup (เกิดข้อผิดพลาด) ให้เริ่มเกมใหม่ไปเลย
+        proceedToCompetition(); // ⭐️ แก้ไข: เรียก proceedToCompetition แทน startCompetition
+        return;
+    }
+    
     if (winnerTextEl) winnerTextEl.innerText = `🎉 ${winner} เป็นผู้ชนะ!`;
     // show overlay
     winnerOverlayEl.classList.remove('hidden');
@@ -233,7 +297,8 @@ function showWinnerPopup(winner) {
     setTimeout(() => {
         hideWinnerPopup();
         // small delay to allow UI to settle then restart
-        setTimeout(() => startCompetition(), 300);
+        // ⭐️ แก้ไข: เมื่อเกมจบ ให้กลับไปหน้าหลัก (main-menu)
+        setTimeout(() => showPage('main-menu'), 300);
     }, 3500);
 }
 

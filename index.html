@@ -67,15 +67,25 @@
         <button class="back-btn" onclick="showPage('main-menu')">กลับหน้าหลัก</button>
     </div>
 
-    <!-- Winner popup overlay -->
+    <div id="rules-overlay" class="winner-overlay hidden" onclick="hideRulesPopup()">
+        <div class="rules-card" onclick="event.stopPropagation();">
+            <img src="rules.jpg" alt="กติกาการแข่งขัน" class="rules-image">
+            
+            <div class="rules-buttons">
+                <button class="rules-back-btn" onclick="hideRulesPopup()">กลับหน้าหลัก</button>
+                <button class="rules-start-btn" onclick="proceedToCompetition()">เริ่มเกม!</button>
+            </div>
+        </div>
+    </div>
     <div id="winner-overlay" class="winner-overlay hidden" onclick="hideWinnerPopup()">
         <div class="winner-card" onclick="event.stopPropagation();">
             <div class="winner-text">🎉 ทีม x เป็นผู้ชนะ!</div>
             <button class="winner-close" onclick="hideWinnerPopup()">ปิด</button>
         </div>
     </div>
-    <!-- celebration sound -->
+    
     <audio id="tada-sound" src="tada.mp3" preload="auto"></audio>
+    
     <script src="script.js"></script>
 </body>
 </html>

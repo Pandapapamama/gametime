@@ -1,5 +1,5 @@
 /* Minimal Brown & Green Theme */
-:root{
+:root {
   --bg: #f4efe6; /* light warm paper (deprecated, image used) */
   --panel: #efe6d9;
   --accent-green: #4a7a46;
@@ -7,7 +7,7 @@
   --muted: #7b7162;
 }
 
-body{
+body {
   font-family: 'Prompt', system-ui, -apple-system, sans-serif;
   /* Fullscreen background image (cover) */
   background-image: url('bg.png');
@@ -22,52 +22,56 @@ body{
   text-align: center;
 }
 
-h1{
+h1 {
   font-size: 1.9rem;
   margin: 8px 0 14px;
   color: white;
 }
 
- .page{display:block}
- .hidden{display:none}
+.page {
+  display: block;
+}
+.hidden {
+  display: none;
+}
 
 /* When a non-main page is visible, darken and blur the background behind it.
    This keeps the main menu layout unchanged but makes dialogs/pages stand out. */
- .page:not(.hidden):not(#main-menu) {
-   position: fixed;
-   inset: 0;
-   display: flex;
-   align-items: center;
-   justify-content: flex-start;
-   padding: 24px;
-   padding-top: 40px;
-   flex-direction: column;
-   background: rgba(0,0,0,0.45); /* darken */
-   backdrop-filter: blur(8px) saturate(1.05);
-   -webkit-backdrop-filter: blur(8px) saturate(1.05);
-   z-index: 50; /* above page content */
-   overflow-y: auto; /* Allow scrolling if content is too tall */
- }
+.page:not(.hidden):not(#main-menu) {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px;
+  padding-top: 40px;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.45); /* darken */
+  backdrop-filter: blur(8px) saturate(1.05);
+  -webkit-backdrop-filter: blur(8px) saturate(1.05);
+  z-index: 50; /* above page content */
+  overflow-y: auto; /* Allow scrolling if content is too tall */
+}
 
- .page:not(.hidden):not(#main-menu) > * {
-   /* make the inner content stack above the overlay and keep its natural width */
-   position: relative;
-   z-index: 60;
-   width: 100%;
-   max-width: 920px;
- }
+.page:not(.hidden):not(#main-menu) > * {
+  /* make the inner content stack above the overlay and keep its natural width */
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  max-width: 920px;
+}
 
- /* Reduce intensity on small screens to avoid performance issues */
- @media (max-width: 520px) {
-   .page:not(.hidden):not(#main-menu) {
-     background: rgba(0,0,0,0.35);
-     backdrop-filter: blur(4px);
-     -webkit-backdrop-filter: blur(4px);
-   }
- }
+/* Reduce intensity on small screens to avoid performance issues */
+@media (max-width: 520px) {
+  .page:not(.hidden):not(#main-menu) {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+}
 
- /* Main menu: simple centered panel that uses bg.png as decorative background if present */
-#main-menu{
+/* Main menu: simple centered panel that uses bg.png as decorative background if present */
+#main-menu {
   max-width: 980px;
   margin: 13% auto;
   /* increase top padding so the whole menu (title + buttons) moves down */
@@ -83,55 +87,60 @@ h1{
 
 /* optional decorative picture background (kept subtle) */
 
-#main-menu .menu-buttons{margin-top:8px}
-#main-menu .menu-buttons button{
-  display:block;
+#main-menu .menu-buttons {
+  margin-top: 8px;
+}
+#main-menu .menu-buttons button {
+  display: block;
   width: 86%;
   max-width: 360px;
   margin: 14px auto;
   padding: 12px 18px;
-  font-size:1rem;
+  font-size: 1rem;
   font-family: 'Prompt', sans-serif;
   color: white;
   background: var(--accent-green);
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 8px;
-  cursor:pointer;
-  transition:transform .12s ease, box-shadow .12s ease;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-#main-menu .menu-buttons button:hover{ transform: translateY(-3px); box-shadow:0 8px 20px rgba(74,122,70,0.18) }
+#main-menu .menu-buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(74, 122, 70, 0.18);
+}
 
 /* Problem container: clean card */
-.problem-container{
-  max-width:720px;
-  margin:18px auto;
-  padding:20px;
+.problem-container {
+  max-width: 720px;
+  margin: 18px auto;
+  padding: 20px;
   /* translucent card so background image shows through */
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(6px) saturate(1.02);
-  border-radius:10px;
-  border:1px solid rgba(0,0,0,0.06);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
   color: var(--accent-dark);
 }
 
-.question{ 
-  font-size: 1.6rem; 
-  font-weight: 600; 
+.question {
+  font-size: 1.6rem;
+  font-weight: 600;
   color: white;
   margin-bottom: 20px;
 }
 
-.answer{ 
-  font-size: 1.5rem; 
+.answer {
+  font-size: 1.5rem;
   font-weight: 600;
   color: #333333;
   margin-top: 24px;
   padding: 24px 32px;
-  background: #FF9F45;
+  background: #ff9f45;
   border-radius: 12px;
-  border: 2px solid rgba(255,255,255,0.2);
-  box-shadow: 0 4px 12px rgba(255,159,69,0.2);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(255, 159, 69, 0.2);
   transition: transform 0.2s ease;
 }
 
@@ -143,7 +152,7 @@ h1{
   flex-wrap: wrap;
 }
 
-.control-buttons button{
+.control-buttons button {
   flex: 1;
   min-width: 160px;
   max-width: 200px;
@@ -156,43 +165,43 @@ h1{
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 /* Show answer button - Light green */
 .control-buttons button:nth-child(1) {
-  background: #98DBA6;
-  box-shadow: 0 2px 8px rgba(152,219,166,0.2);
+  background: #98dba6;
+  box-shadow: 0 2px 8px rgba(152, 219, 166, 0.2);
 }
 .control-buttons button:nth-child(1):hover {
-  background: #7BC68A;
+  background: #7bc68a;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(152,219,166,0.3);
+  box-shadow: 0 4px 12px rgba(152, 219, 166, 0.3);
 }
 
 /* Speak button - Light purple */
 .control-buttons button:nth-child(2) {
-  background: #B8A3E9;
-  box-shadow: 0 2px 8px rgba(184,163,233,0.2);
+  background: #b8a3e9;
+  box-shadow: 0 2px 8px rgba(184, 163, 233, 0.2);
 }
 .control-buttons button:nth-child(2):hover {
-  background: #A590E4;
+  background: #a590e4;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(184,163,233,0.3);
+  box-shadow: 0 4px 12px rgba(184, 163, 233, 0.3);
 }
 
 /* Next question button - Yellow */
 .control-buttons button:nth-child(3) {
-  background: #FFD93D;
-  box-shadow: 0 2px 8px rgba(255,217,61,0.2);
+  background: #ffd93d;
+  box-shadow: 0 2px 8px rgba(255, 217, 61, 0.2);
 }
 .control-buttons button:nth-child(3):hover {
-  background: #FFC93C;
+  background: #ffc93c;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255,217,61,0.3);
+  box-shadow: 0 4px 12px rgba(255, 217, 61, 0.3);
 }
 
-.back-btn{ 
+.back-btn {
   margin-top: 24px;
   margin-bottom: 20px;
   padding: 12px 24px;
@@ -203,13 +212,14 @@ h1{
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  width: auto; /* ⭐️ (เพิ่ม) แก้ไขไม่ให้ปุ่มยืดเต็มความกว้าง */
 }
-.back-btn:hover{
+.back-btn:hover {
   background: #c0392b;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(231,76,60,0.2);
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.2);
 }
 
 /* scoreboard */
@@ -227,7 +237,8 @@ h1{
 }
 
 /* Team score colors */
-#team1-score, #team2-score {
+#team1-score,
+#team2-score {
   color: #333333;
   font-weight: 700;
   font-size: 1.8rem;
@@ -243,7 +254,7 @@ h1{
   background: #f5cfae;
 }
 
-.team-buttons{ 
+.team-buttons {
   margin-top: 12px;
 }
 
@@ -252,94 +263,189 @@ h1{
   font-size: 1.1rem;
   margin-bottom: 12px;
 }
-.team-buttons button{ 
-  padding: 8px 16px; 
-  border-radius: 8px; 
-  border: none; 
+.team-buttons button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
   cursor: pointer;
   font-family: 'Prompt', sans-serif;
   color: #333333;
   font-weight: 600;
-  transition: transform .12s ease, box-shadow .12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.team1-btn{ 
-  background: #8eb8c4; 
-  box-shadow: 0 2px 8px rgba(142,184,196,0.2);
+.team1-btn {
+  background: #8eb8c4;
+  box-shadow: 0 2px 8px rgba(142, 184, 196, 0.2);
 }
-.team1-btn:hover{ 
+.team1-btn:hover {
   transform: translateY(-2px);
   background: #7da7b3;
-  box-shadow: 0 4px 12px rgba(142,184,196,0.3);
+  box-shadow: 0 4px 12px rgba(142, 184, 196, 0.3);
 }
 
-.team2-btn{ 
-  background: #f5cfae; 
-  box-shadow: 0 2px 8px rgba(245,207,174,0.2);
-}ด
-.team2-btn:hover{ 
+.team2-btn {
+  background: #f5cfae;
+  box-shadow: 0 2px 8px rgba(245, 207, 174, 0.2);
+} /* ⭐️ (แก้ไข) ลบตัวอักษร 'ด' ที่เกินมา */
+.team2-btn:hover {
   transform: translateY(-2px);
   background: #e4be9d;
-  box-shadow: 0 4px 12px rgba(245,207,174,0.3);
+  box-shadow: 0 4px 12px rgba(245, 207, 174, 0.3);
 }
 
-.video-container{ 
-  position: relative; 
-  width: 100%; 
-  max-width: 640px; 
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
   max-height: 70vh;
-  margin: 20px auto; 
-  padding-top: min(56.25%, calc(70vh - 120px)); /* Limit height while maintaining aspect ratio */
+  margin: 20px auto;
+  padding-top: min(
+    56.25%,
+    calc(70vh - 120px)
+  ); /* Limit height while maintaining aspect ratio */
 }
-.video-container iframe{ 
-  position: absolute; 
-  top: 0; 
-  left: 0; 
-  width: 100%; 
-  height: 100%; 
-  border-radius: 8px; 
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
   border: 1px solid #e6dfd1;
 }
 
 /* responsive tweaks */
-@media (max-width:520px){
+@media (max-width: 520px) {
   /* smaller top padding on small screens so menu doesn't get pushed too far down */
-  #main-menu{ padding: 36px 18px 18px 18px }
-  #main-menu .menu-buttons button{ width:92% }
-  .question{ font-size:1.3rem }
+  #main-menu {
+    padding: 36px 18px 18px 18px;
+  }
+  #main-menu .menu-buttons button {
+    width: 92%;
+  }
+  .question {
+    font-size: 1.3rem;
+  }
 }
 
 /* Winner popup overlay */
-.winner-overlay{
+.winner-overlay {
   position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.55);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 200;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .22s ease, visibility .22s ease;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
-.winner-overlay.visible{ opacity: 1; visibility: visible; }
-.winner-card{
-  background: rgba(255,255,255,0.98);
+.winner-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.winner-card {
+  background: rgba(255, 255, 255, 0.98);
   color: var(--accent-dark);
   padding: 28px 32px;
   border-radius: 12px;
   min-width: 280px;
   max-width: 90%;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-  transform: scale(.96);
-  transition: transform .22s cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transform: scale(0.96);
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.2, 1);
   text-align: center;
 }
-.winner-overlay.visible .winner-card{ transform: scale(1); }
-.winner-text{ font-size: 1.6rem; font-weight: 800; margin-bottom: 12px }
-.winner-close{ margin-top: 8px; padding:8px 12px; border-radius:8px; border:none; background:#333; color:#fff; cursor:pointer }
+.winner-overlay.visible .winner-card {
+  transform: scale(1);
+}
+.winner-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.winner-close {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
 
 /* Mobile: avoid background-attachment:fixed which can cause jank on some devices */
-@media (max-width:800px){
-  body{ background-attachment: scroll; }
+@media (max-width: 800px) {
+  body {
+    background-attachment: scroll;
+  }
 }
+
+
+/* ⭐️⭐️ (เพิ่ม) Rules Popup Styles ⭐️⭐️ */
+.rules-card {
+    background: rgba(255, 255, 255, 0.98);
+    color: var(--accent-dark);
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px; /* ⭐️ ปรับขนาดนี้ได้ตามความกว้างของรูป rules.jpg */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transform: scale(.96);
+    transition: transform .22s cubic-bezier(.2, .9, .2, 1);
+    text-align: center;
+}
+
+/* ทำให้ rules-card เด้งขึ้นมาเหมือน winner-card */
+.winner-overlay.visible .rules-card {
+    transform: scale(1);
+}
+
+.rules-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* ทำให้รูปมีขอบมน */
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+}
+
+.rules-buttons {
+    display: flex;
+    justify-content: space-between; /* ปุ่ม "กลับ" ชิดซ้าย, "เริ่ม" ชิดขวา */
+    gap: 12px;
+}
+
+.rules-buttons button {
+    flex: 1; /* แบ่งพื้นที่ปุ่มเท่าๆ กัน */
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-family: 'Prompt', sans-serif;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+    font-weight: 600;
+}
+
+.rules-back-btn {
+    background: #e74c3c; /* สีแดง (เหมือน back-btn) */
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.rules-back-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.rules-start-btn {
+    background: #4a7a46; /* สีเขียว (เหมือนปุ่มเมนูหลัก) */
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+.rules-start-btn:hover {
+    background: #3e683a;
+    transform: translateY(-2px);
+}
+/* ⭐️⭐️ (สิ้นสุดส่วนที่เพิ่ม) ⭐️⭐️ */
