@@ -15,7 +15,6 @@
 <body>
 
     <div id="main-menu" class="page">
-        <h1>เกมฝึกดูเวลา 🕰️</h1>
         <div class="menu-buttons">
             <button onclick="showPage('learn-page')">ฝึกการนับเวลา (คลิปเรียน)</button>
             <button onclick="startPractice()">ฝึกทำโจทย์</button>
@@ -39,6 +38,7 @@
         </div>
         <div class="control-buttons">
             <button onclick="showPracticeAnswer()">ดูเฉลย</button>
+            <button onclick="speakAnswer('practice')" class="speak-btn hidden">🔊 ฟังเสียงเฉลย</button>
             <button onclick="nextPracticeProblem()">ข้อถัดไป</button>
         </div>
         <button class="back-btn" onclick="showPage('main-menu')">กลับหน้าหลัก</button>
@@ -56,6 +56,7 @@
         </div>
         <div class="control-buttons">
             <button onclick="showCompAnswer()">แสดงเฉลย</button>
+            <button onclick="speakAnswer('competition')" class="speak-btn hidden">🔊 ฟังเสียงเฉลย</button>
             <button onclick="newCompQuestion()">โจทย์ข้อใหม่</button>
         </div>
         <div class="team-buttons">
@@ -66,6 +67,15 @@
         <button class="back-btn" onclick="showPage('main-menu')">กลับหน้าหลัก</button>
     </div>
 
+    <!-- Winner popup overlay -->
+    <div id="winner-overlay" class="winner-overlay hidden" onclick="hideWinnerPopup()">
+        <div class="winner-card" onclick="event.stopPropagation();">
+            <div class="winner-text">🎉 ทีม x เป็นผู้ชนะ!</div>
+            <button class="winner-close" onclick="hideWinnerPopup()">ปิด</button>
+        </div>
+    </div>
+    <!-- celebration sound -->
+    <audio id="tada-sound" src="tada.mp3" preload="auto"></audio>
     <script src="script.js"></script>
 </body>
 </html>
